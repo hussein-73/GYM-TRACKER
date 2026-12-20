@@ -1,8 +1,10 @@
-name: Build Android APK
+ name: Build Android APK
 
 on:
   push:
-    branches: [main, master]
+    branches:
+      - main
+      - master
   workflow_dispatch:
 
 jobs:
@@ -19,16 +21,17 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-            - name: Extract Android project
+      - name: Extract Android project
         run: |
           unzip -q GYM_TRACKER_Android_Project.zip -d /tmp/gym
           PROJECT_DIR=$(dirname "$(find /tmp/gym -type f -name gradlew -print -quit)")
           if [ -z "$PROJECT_DIR" ]; then
             echo "gradlew not found in ZIP"
-            find /tmp/gym -maxdepth 4 -type f
+            find /tmp/gym -maxdepth 5 -type f
             exit 1
           fi
           cp -R "$PROJECT_DIR"/. .
+
       - name: Build APK
         run: |
           chmod +x gradlew
